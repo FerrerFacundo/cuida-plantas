@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-16T20:35:29.866Z",
+  "ciudad": {
+    "nombre": "Ciudad de Buenos Aires",
+    "lat": -34.6037,
+    "lon": -58.3816
+  },
+  "plantas": [
+    {
+      "id": "potus",
+      "nombre": "Potus",
+      "cientifico": "Epipremnum aureum",
+      "ubicacion": "Adentro",
+      "grupo": "adentro",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 7,
+        "calida": 6,
+        "verano": 4,
+        "otono": 9,
+        "invierno": 12
+      },
+      "ml_min": 350,
+      "ml_max": 400,
+      "maceta": "maceta plástica de ~17 cm (≈2 L)",
+      "revisar": "Regá cuando los 2–3 cm de arriba estén secos. Riego abundante hasta que drene.",
+      "consejo": "Está sano y bien variegado. Si las hojas nuevas salen chicas o pálidas, suele ser exceso de agua o falta de luz.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/potus.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-02",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-14",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-22",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-29",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-05",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-11",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "sansevieria",
+      "nombre": "Lengua de suegra",
+      "cientifico": "Sansevieria trifasciata 'Laurentii'",
+      "ubicacion": "Adentro",
+      "grupo": "adentro",
+      "suculenta": true,
+      "intervalos": {
+        "fresca": 18,
+        "calida": 14,
+        "verano": 12,
+        "otono": 24,
+        "invierno": 35
+      },
+      "ml_min": 450,
+      "ml_max": 500,
+      "maceta": "maceta de ~25 cm (≈5 L), riego espaciado",
+      "revisar": "Solo con la tierra seca hasta el fondo. Regá en la base, sin mojar las hojas.",
+      "consejo": "Una hoja tiene el borde dañado. Si alguna se ablanda o amarillea desde la base, es exceso de riego: espaciá.",
+      "abono_cada_dias": 60,
+      "foto": "fotos/sansevieria.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-14",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-01",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-15",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "palo",
+      "nombre": "Palo de agua",
+      "cientifico": "Dracaena fragrans 'Massangeana'",
+      "ubicacion": "Adentro",
+      "grupo": "adentro",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 7,
+        "calida": 6,
+        "verano": 5,
+        "otono": 10,
+        "invierno": 14
+      },
+      "ml_min": 600,
+      "ml_max": 700,
+      "maceta": "maceta de ~22 cm (≈4 L)",
+      "revisar": "Regá cuando los 3–5 cm de arriba estén secos, sin dejar que se seque del todo.",
+      "consejo": "Tiene puntas marrones: suele ser riego irregular, aire seco o cloro del agua. Usá agua reposada 24 h y mantené un ritmo parejo. Podés recortar lo seco.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/palo.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-22",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-29",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-05",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-11",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "ficus",
+      "nombre": "Ficus lyrata",
+      "cientifico": "Ficus lyrata",
+      "ubicacion": "Adentro",
+      "grupo": "adentro",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 8,
+        "calida": 7,
+        "verano": 5,
+        "otono": 10,
+        "invierno": 14
+      },
+      "ml_min": 550,
+      "ml_max": 650,
+      "maceta": "maceta cuadrada de ~20 cm (≈4 L)",
+      "revisar": "Regá cuando los 3–5 cm de arriba estén secos. Riego profundo y que drene.",
+      "consejo": "Dos hojas tienen bordes marrones secos: suele ser sequedad, sol directo o corrientes de aire. Evitá moverlo y limpiá las hojas una vez al mes.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/ficus.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-04",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-22",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-29",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-13",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "haworthia",
+      "nombre": "Haworthia cebra",
+      "cientifico": "Haworthiopsis attenuata",
+      "ubicacion": "Adentro",
+      "grupo": "adentro",
+      "suculenta": true,
+      "intervalos": {
+        "fresca": 18,
+        "calida": 14,
+        "verano": 12,
+        "otono": 21,
+        "invierno": 30
+      },
+      "ml_min": 250,
+      "ml_max": 300,
+      "maceta": "cuenco ancho y bajo (≈3 L)",
+      "revisar": "Solo con el sustrato totalmente seco. No mojes el centro de las rosetas.",
+      "consejo": "Hay hojas secas en el centro: sacalas con cuidado. Si alguna hoja se pone blanda o traslúcida, es exceso de agua.",
+      "abono_cada_dias": 60,
+      "foto": "fotos/haworthia.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-14",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-01",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-15",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "mandevilla",
+      "nombre": "Mandevilla",
+      "cientifico": "Mandevilla sanderi (dipladenia)",
+      "ubicacion": "Balcón, sol",
+      "grupo": "balcon_sol",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 4,
+        "calida": 3,
+        "verano": 2,
+        "otono": 7,
+        "invierno": 12
+      },
+      "ml_min": 350,
+      "ml_max": 400,
+      "maceta": "barro de ~18 cm (≈2 L), se seca rápido",
+      "revisar": "Que la tierra no se seque del todo: regá cuando los 2 cm de arriba estén secos.",
+      "consejo": "Tiene pimpollos: en floración pide más agua y abono cada 15 días. La maceta de barro se seca rápido al sol.",
+      "abono_cada_dias": 15,
+      "foto": "fotos/mandevilla.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-01",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-05",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-14",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-24",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-31",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-04",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-13",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-22",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "jazmin",
+      "nombre": "Jazmín rosado",
+      "cientifico": "Jasminum polyanthum",
+      "ubicacion": "Balcón, sol",
+      "grupo": "balcon_sol",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 4,
+        "calida": 3,
+        "verano": 2,
+        "otono": 6,
+        "invierno": 10
+      },
+      "ml_min": 700,
+      "ml_max": 800,
+      "maceta": "maceta de ~24 cm (≈5 L), en floración",
+      "revisar": "En floración mantené la tierra apenas húmeda. Si llovió bien, cuenta como riego.",
+      "consejo": "Está en plena floración: regá abundante. Cuando termine de florecer es el momento de podarlo.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/jazmin.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-09-26",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-01",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-05",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-14",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-24",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-31",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-04",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-13",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-19",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-22",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "kalanchoe",
+      "nombre": "Planta panda",
+      "cientifico": "Kalanchoe tomentosa (probable)",
+      "ubicacion": "Balcón, sol de mañana",
+      "grupo": "balcon",
+      "suculenta": true,
+      "intervalos": {
+        "fresca": 12,
+        "calida": 10,
+        "verano": 8,
+        "otono": 18,
+        "invierno": 28
+      },
+      "ml_min": 200,
+      "ml_max": 250,
+      "maceta": "maceta de ~18 cm (≈2 L) con piedras decorativas",
+      "revisar": "Solo con la tierra seca del todo. Las piedras azules tapan la tierra: correlas o meté un palito hasta el fondo para ver si sale húmedo.",
+      "consejo": "Algunas hojas tienen puntas secas o marrones: si están arrugadas, le falta agua; si se ablandan, sobra. Que el agua drene: la maceta tiene que tener agujeros. Los tallos que se estiran piden más luz.",
+      "abono_cada_dias": 60,
+      "foto": "fotos/kalanchoe.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-10-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-10-24",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-05",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-15",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "duranta",
+      "nombre": "Duranta",
+      "cientifico": "Duranta erecta",
+      "ubicacion": "Balcón, sol",
+      "grupo": "balcon_sol",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 4,
+        "calida": 3,
+        "verano": 2,
+        "otono": 6,
+        "invierno": 10
+      },
+      "ml_min": 700,
+      "ml_max": 800,
+      "maceta": "maceta negra de ~25 cm (≈6 L) con corteza",
+      "revisar": "Que la tierra no se seque del todo: regá cuando los 2–3 cm de arriba estén secos. La corteza de arriba retiene humedad: corréla para tocar la tierra.",
+      "consejo": "Recién trasplantada en vivero: el primer mes no la abones y evitá que se seque del todo. Está en flor, así que pide agua pareja. Ojo: las ramas tienen espinas y sus frutos son tóxicos para mascotas.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/duranta.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-11-21",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-23",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "plumbago",
+      "nombre": "Jazmín del cielo",
+      "cientifico": "Plumbago auriculata",
+      "ubicacion": "Balcón, sol",
+      "grupo": "balcon_sol",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 4,
+        "calida": 3,
+        "verano": 2,
+        "otono": 6,
+        "invierno": 10
+      },
+      "ml_min": 700,
+      "ml_max": 800,
+      "maceta": "maceta de ~25 cm (≈6 L) con corteza",
+      "revisar": "Regá cuando los 2–3 cm de arriba estén secos. En pleno verano puede pedir agua día por medio.",
+      "consejo": "Recién trasplantado: el primer mes sin abono. Florece en verano sobre ramas nuevas; si se estira mucho, podalo a fin de invierno. Atalo al tutor porque es una trepadora floja.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/plumbago.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-11-21",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-23",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-27",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-30",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-07",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    },
+    {
+      "id": "benjamina",
+      "nombre": "Ficus benjamina",
+      "cientifico": "Ficus benjamina (probable)",
+      "ubicacion": "Balcón, luz fuerte",
+      "grupo": "balcon",
+      "suculenta": false,
+      "intervalos": {
+        "fresca": 6,
+        "calida": 4,
+        "verano": 3,
+        "otono": 8,
+        "invierno": 12
+      },
+      "ml_min": 600,
+      "ml_max": 700,
+      "maceta": "maceta acanalada de ~25 cm (≈6 L) con corteza",
+      "revisar": "Regá cuando los 3 cm de arriba estén secos. Mejor un poco seca que encharcada.",
+      "consejo": "Es normal que suelte algunas hojas las primeras semanas por el cambio de lugar: no la muevas más y no le aumentes el riego por eso. Si al cortar una hoja sale látex blanco, se confirma que es un ficus.",
+      "abono_cada_dias": 30,
+      "foto": "fotos/benjamina.jpg",
+      "riegos": [
+        {
+          "fecha": "2026-11-21",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-25",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-11-28",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-03",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-06",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-10",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-12",
+          "nota": ""
+        },
+        {
+          "fecha": "2026-12-15",
+          "nota": ""
+        }
+      ],
+      "abonos": []
+    }
+  ]
+}
