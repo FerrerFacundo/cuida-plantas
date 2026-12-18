@@ -37,6 +37,28 @@ st.markdown(
       .chico {font-size: .86rem; color: #5b6b63;}
       .dato {font-size: .95rem; margin: 0;}
       h3 {margin-bottom: .2rem;}
+      .titulo {font-weight: 700; font-size: 1.02rem; line-height: 1.2; margin: .1rem 0 0;}
+      .linea {font-size: .84rem; margin: 0;}
+      /* Cuadrícula de tarjetas: 3 por fila en pantallas anchas, 2 en el celular */
+      .st-key-grilla_hoy [data-testid="stHorizontalBlock"],
+      .st-key-grilla_plantas [data-testid="stHorizontalBlock"] {flex-wrap: wrap !important;}
+      .st-key-grilla_hoy [data-testid="stColumn"],
+      .st-key-grilla_plantas [data-testid="stColumn"] {
+        flex: 0 0 calc((100% - 2rem) / 3) !important;
+        width: calc((100% - 2rem) / 3) !important;
+        min-width: calc((100% - 2rem) / 3) !important;
+        max-width: calc((100% - 2rem) / 3) !important;
+      }
+      @media (max-width: 640px) {
+        .st-key-grilla_hoy [data-testid="stColumn"],
+        .st-key-grilla_plantas [data-testid="stColumn"] {
+          flex: 0 0 calc((100% - 1rem) / 2) !important;
+          width: calc((100% - 1rem) / 2) !important;
+          min-width: calc((100% - 1rem) / 2) !important;
+          max-width: calc((100% - 1rem) / 2) !important;
+        }
+      }
+      .st-key-grilla_hoy img, .st-key-grilla_plantas img {border-radius: 10px;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -44,14 +66,35 @@ st.markdown(
 
 
 # ---------------------------------------------------------------- helpers
+@st.cache_data(show_spinner=False, max_entries=64)
+def miniatura(contenido: bytes, ancho: int = 360, alto: int = 270) -> bytes:
+    """Recorta la foto a 4:3 y la achica para las tarjetas de la cuadrícula."""
+    from PIL import Image, ImageOps
+
+    img = ImageOps.exif_transpose(Image.open(io.BytesIO(contenido))).convert("RGB")
+    img = ImageOps.fit(img, (ancho, alto), centering=(0.5, 0.6))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=80)
+    return buf.getvalue()
+
+
 def imagen(contenido: bytes | None) -> None:
     if not contenido:
         st.markdown("🪴")
         return
     try:
+        contenido = miniatura(contenido)
+    except Exception:
+        pass
+    try:
         st.image(contenido, width="stretch")
     except Exception:
         st.image(contenido, use_container_width=True)
+
+
+def columnas_grilla(n: int) -> list:
+    """Una sola fila de columnas que el CSS hace saltar de renglón (3 o 2 por fila)."""
+    return st.columns(n, gap="small") if n else []
 
 
 def avisar(texto: str) -> None:
@@ -338,31 +381,33 @@ with tab_hoy:
             "Antes de regar tocá la tierra: 2–3 cm secos (suculentas, secas del todo). "
             "En el balcón mojá la tierra, no las hojas."
         )
-        for e in a_regar:
-            p = e.planta
-            with st.container(border=True):
-                fc, tc = st.columns([1, 3])
-                with fc:
+        with st.container(key="grilla_hoy"):
+            for col, e in zip(columnas_grilla(len(a_regar)), a_regar):
+                p = e.planta
+                with col, st.container(border=True):
                     imagen(A.foto(p.get("foto")))
-                with tc:
-                    st.markdown(f"### {p['nombre']}")
-                    st.markdown(f"**{etiqueta(e.dias)}** · **{e.ml[0]}–{e.ml[1]} ml**")
-                    extra = f" · {e.ml[2]}" if e.ml[2] else ""
-                    motivo = f" · adelantado/estirado: {e.motivo}" if e.motivo else ""
+                    st.markdown(f"<p class='titulo'>{p['nombre']}</p>", unsafe_allow_html=True)
                     st.markdown(
-                        f"<p class='chico'>Último: {fmt(e.ultimo)} · cada {e.intervalo} d{extra}{motivo}</p>",
+                        f"<p class='linea'><b>{etiqueta(e.dias)}</b><br>💧 <b>{e.ml[0]}–{e.ml[1]} ml</b></p>",
                         unsafe_allow_html=True,
                     )
-                st.markdown(f"<p class='dato'>👆 {p.get('revisar', '')}</p>", unsafe_allow_html=True)
-                nota_key = f"nota_hoy_{p['id']}"
-                st.text_input("Nota (opcional)", key=nota_key, placeholder="ej.: hojas amarillas, llovió")
-                st.button(
-                    "💧 Regué hoy",
-                    key=f"regar_hoy_{p['id']}",
-                    type="primary",
-                    on_click=regar,
-                    kwargs={"pid": p["id"], "clave_nota": nota_key},
-                )
+                    nota_key = f"nota_hoy_{p['id']}"
+                    with st.expander("Detalles y nota"):
+                        extra = f" · {e.ml[2]}" if e.ml[2] else ""
+                        motivo = f" · adelantado/estirado: {e.motivo}" if e.motivo else ""
+                        st.markdown(
+                            f"<p class='chico'>Último: {fmt(e.ultimo)} · cada {e.intervalo} d{extra}{motivo}</p>",
+                            unsafe_allow_html=True,
+                        )
+                        st.markdown(f"<p class='linea'>👆 {p.get('revisar', '')}</p>", unsafe_allow_html=True)
+                        st.text_input("Nota (opcional)", key=nota_key, placeholder="ej.: hojas amarillas, llovió")
+                    st.button(
+                        "💧 Regué hoy",
+                        key=f"regar_hoy_{p['id']}",
+                        type="primary",
+                        on_click=regar,
+                        kwargs={"pid": p["id"], "clave_nota": nota_key},
+                    )
         if len(a_regar) > 1:
             st.button(
                 f"💧 Regué las {len(a_regar)}",
@@ -413,46 +458,46 @@ with tab_hoy:
 # ================================================================== PLANTAS
 with tab_plantas:
     st.caption(f"{len(PLANTAS)} plantas, ordenadas por el próximo riego.")
-    for e in ESTADOS:
-        p = e.planta
-        with st.container(border=True):
-            fc, tc = st.columns([1, 2])
-            with fc:
+    with st.container(key="grilla_plantas"):
+        for col, e in zip(columnas_grilla(len(ESTADOS)), ESTADOS):
+            p = e.planta
+            with col, st.container(border=True):
                 imagen(A.foto(p.get("foto")))
-            with tc:
-                st.markdown(f"### {p['nombre']}")
+                st.markdown(f"<p class='titulo'>{p['nombre']}</p>", unsafe_allow_html=True)
                 if p.get("cientifico"):
                     st.markdown(f"<p class='chico'><i>{p['cientifico']}</i></p>", unsafe_allow_html=True)
-                st.markdown(f"**{etiqueta(e.dias)}**")
                 st.markdown(
-                    f"<p class='dato'>Último riego: <b>{fmt(e.ultimo)}</b><br>"
-                    f"Próximo: <b>{fmt(e.proximo)}</b> · cada {e.intervalo} días<br>"
-                    f"Cantidad: <b>{e.ml[0]}–{e.ml[1]} ml</b><br>"
-                    f"Dónde: {p.get('ubicacion', '')}<br>"
-                    f"Abono: {e.abono_texto}</p>",
+                    f"<p class='linea'><b>{etiqueta(e.dias)}</b><br>"
+                    f"Próximo: <b>{fmt(e.proximo)}</b><br>"
+                    f"💧 <b>{e.ml[0]}–{e.ml[1]} ml</b></p>",
                     unsafe_allow_html=True,
                 )
-            if e.motivo:
-                st.caption(f"Ajuste por clima: {e.motivo}.")
-            b1, b2 = st.columns(2)
-            b1.button("💧 Regué hoy", key=f"regar_{p['id']}", type="primary", on_click=regar, kwargs={"pid": p["id"]})
-            b2.button("🌱 Aboné hoy", key=f"abonar_{p['id']}", on_click=abonar, kwargs={"pid": p["id"]})
-            with st.expander("Otra fecha, cuidados y consejos"):
-                fk = f"fecha_{p['id']}"
-                st.date_input("Regué el día", value=HOY, max_value=HOY, key=fk, format="DD/MM/YYYY")
-                nk = f"nota_{p['id']}"
-                st.text_input("Nota (opcional)", key=nk)
-                st.button(
-                    "Guardar riego de esa fecha",
-                    key=f"regar_fecha_{p['id']}",
-                    on_click=regar,
-                    kwargs={"pid": p["id"], "clave_nota": nk, "clave_fecha": fk},
-                )
-                st.markdown(f"**Antes de regar:** {p.get('revisar', '')}")
-                if p.get("maceta"):
-                    st.markdown(f"**Maceta:** {p['maceta']}")
-                if p.get("consejo"):
-                    st.markdown(f"**Consejo:** {p['consejo']}")
+                st.button("💧 Regué hoy", key=f"regar_{p['id']}", type="primary", on_click=regar, kwargs={"pid": p["id"]})
+                st.button("🌱 Aboné hoy", key=f"abonar_{p['id']}", on_click=abonar, kwargs={"pid": p["id"]})
+                with st.expander("Más"):
+                    st.markdown(
+                        f"<p class='linea'>Último riego: <b>{fmt(e.ultimo)}</b> · cada {e.intervalo} días<br>"
+                        f"Dónde: {p.get('ubicacion', '')}<br>"
+                        f"Abono: {e.abono_texto}</p>",
+                        unsafe_allow_html=True,
+                    )
+                    if e.motivo:
+                        st.caption(f"Ajuste por clima: {e.motivo}.")
+                    fk = f"fecha_{p['id']}"
+                    st.date_input("Regué el día", value=HOY, max_value=HOY, key=fk, format="DD/MM/YYYY")
+                    nk = f"nota_{p['id']}"
+                    st.text_input("Nota (opcional)", key=nk)
+                    st.button(
+                        "Guardar riego de esa fecha",
+                        key=f"regar_fecha_{p['id']}",
+                        on_click=regar,
+                        kwargs={"pid": p["id"], "clave_nota": nk, "clave_fecha": fk},
+                    )
+                    st.markdown(f"**Antes de regar:** {p.get('revisar', '')}")
+                    if p.get("maceta"):
+                        st.markdown(f"**Maceta:** {p['maceta']}")
+                    if p.get("consejo"):
+                        st.markdown(f"**Consejo:** {p['consejo']}")
 
 
 # ================================================================ HISTORIAL
