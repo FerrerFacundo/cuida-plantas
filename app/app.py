@@ -14,7 +14,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from datos import Almacen, ErrorGuardado  # noqa: E402
+from datos import Almacen, ErrorGuardado, en_streamlit_cloud  # noqa: E402
 from logica import (  # noqa: E402
     ESTACIONES,
     GRUPOS,
@@ -350,6 +350,14 @@ if msg := st.session_state.pop("_msg", None):
     st.toast(msg)
 if err := st.session_state.pop("_err", None):
     st.error(err)
+
+if en_streamlit_cloud() and not A.en_github:
+    st.error(
+        "⚠️ Los riegos NO se están guardando: la app no encuentra los Secrets de GitHub, "
+        "así que lo que marques se pierde cuando la app se reinicia. "
+        "En Streamlit Cloud abrí ⋮ → Settings → Secrets, pegá `github_token` y `github_repo` "
+        "(ver `.streamlit/secrets.toml.ejemplo`), guardá y después tocá ⋮ → Reboot app."
+    )
 
 PLANTAS = A.data.get("plantas", [])
 ESTADOS = sorted((estado(p, CLIMA, HOY) for p in PLANTAS), key=lambda e: e.dias)

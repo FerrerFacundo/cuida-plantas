@@ -27,16 +27,30 @@ API = "https://api.github.com"
 
 
 def _secreto(nombre: str, defecto: str = "") -> str:
-    """Lee un valor de st.secrets y, si no está, de una variable de entorno."""
+    """Lee un valor de st.secrets y, si no está, de una variable de entorno.
+
+    También lo busca dentro de una sección (por ejemplo si los Secrets se
+    pegaron debajo de una línea como ``[github]``).
+    """
     try:
         import streamlit as st
 
         valor = st.secrets.get(nombre)
         if valor:
-            return str(valor)
+            return str(valor).strip()
+        for seccion in st.secrets.values():
+            if hasattr(seccion, "get"):
+                valor = seccion.get(nombre)
+                if valor:
+                    return str(valor).strip()
     except Exception:
         pass
     return os.environ.get(nombre.upper(), os.environ.get(nombre, defecto)) or defecto
+
+
+def en_streamlit_cloud() -> bool:
+    """Streamlit Community Cloud monta el repo en /mount/src."""
+    return str(RAIZ).startswith("/mount/src")
 
 
 class ErrorGuardado(Exception):
